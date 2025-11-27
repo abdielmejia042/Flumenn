@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundación Lumen - Software Inclusivo</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        nav {
+            background-color: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: var(--secondary);
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        h2::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 10px auto;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .team-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+        
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+        }
+        
+        .flow-step {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            width: 80%;
+            margin: 10px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            position: relative;
+            text-align: center;
+        }
+        
+        .flow-step::after {
+            content: "↓";
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .flow-step:last-child::after {
+            display: none;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f5f9ff;
+        }
+        
+        .foda-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .foda-box {
+            padding: 25px;
+            border-radius: 8px;
+            color: white;
+        }
+        
+        .fortalezas {
+            background-color: var(--success);
+        }
+        
+        .oportunidades {
+            background-color: var(--secondary);
+        }
+        
+        .debilidades {
+            background-color: #f39c12;
+        }
+        
+        .amenazas {
+            background-color: var(--accent);
+        }
+        
+        .conclusion {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-top: 30px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary);
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            .flow-step {
+                width: 95%;
+            }
+            
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">FUNDACIÓN LUMEN</h1>
+            <p class="tagline">Tecnología que abre puertas, elimina barreras y genera oportunidades</p>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#equipo">Equipo</a></li>
+            <li><a href="#operaciones">Operaciones</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+            <li><a href="#mercadotecnia">Mercadotecnia</a></li>
+            <li><a href="#foda">Análisis FODA</a></li>
+            <li><a href="#conclusion">Conclusión</a></li>
+        </ul>
+    </nav>
+    
+    <section id="equipo">
+        <div class="container">
+            <h2>Nuestro Equipo</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-icon">👨‍💼</div>
+                    <h3>Director General</h3>
+                    <p><strong>Funciones:</strong> Supervisar todo el proyecto, coordinar equipos, tomar decisiones estratégicas.</p>
+                    <p><strong>Habilidades:</strong> Liderazgo, comunicación, visión global del proyecto.</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-icon">👨‍💻</div>
+                    <h3>Equipo de Desarrollo</h3>
+                    <p><strong>Funciones:</strong> Diseñar, programar y probar el software inclusivo.</p>
+                    <p><strong>Habilidades:</strong> Programación, depuración, trabajo en equipo.</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-icon">🎨</div>
+                    <h3>Equipo de Diseño</h3>
+                    <p><strong>Funciones:</strong> Crear interfaces accesibles y elementos visuales.</p>
+                    <p><strong>Habilidades:</strong> UX/UI, creatividad, conocimientos de accesibilidad.</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-icon">👥</div>
+                    <h3>Recursos Humanos</h3>
+                    <p><strong>Funciones:</strong> Organizar tareas, administrar roles, evaluar desempeño.</p>
+                    <p><strong>Habilidades:</strong> Organización, trato con personas, gestión.</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-icon">📊</div>
+                    <h3>Mercadotecnia</h3>
+                    <p><strong>Funciones:</strong> Analizar el mercado, segmentar público, diseñar campañas.</p>
+                    <p><strong>Habilidades:</strong> Comunicación, análisis de datos, creatividad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="operaciones" style="background-color: #f0f7ff;">
+        <div class="container">
+            <h2>Operaciones</h2>
+            <h3 style="text-align: center; margin-bottom: 20px;">Flujograma de Operaciones</h3>
+            
+            <div class="flowchart">
+                <div class="flow-step">
+                    Investigación de necesidades de personas con discapacidad sensorial
+                </div>
+                <div class="flow-step">
+                    Definición de requerimientos del software
+                </div>
+                <div class="flow-step">
+                    Diseño de la interfaz accesible
+                </div>
+                <div class="flow-step">
+                    Desarrollo de módulos (audio, texto, señas, braille digital)
+                </div>
+                <div class="flow-step">
+                    Pruebas internas del software
+                </div>
+                <div class="flow-step">
+                    Correcciones y mejoras
+                </div>
+                <div class="flow-step">
+                    Implementación final
+                </div>
+                <div class="flow-step">
+                    Difusión y retroalimentación del usuario
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="recursos">
+        <div class="container">
+            <h2>Recursos</h2>
+            
+            <h3 style="margin-top: 30px;">Maquinaria y Equipo</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Equipo / Herramienta</th>
+                        <th>Uso dentro del proyecto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Computadoras personales</td>
+                        <td>Programación y diseño del software</td>
+                    </tr>
+                    <tr>
+                        <td>Software de desarrollo</td>
+                        <td>Creación de código y pruebas</td>
+                    </tr>
+                    <tr>
+                        <td>Software de diseño</td>
+                        <td>Elaboración de interfaz accesible</td>
+                    </tr>
+                    <tr>
+                        <td>Dispositivos móviles</td>
+                        <td>Pruebas de accesibilidad</td>
+                    </tr>
+                    <tr>
+                        <td>Equipo audiovisual</td>
+                        <td>Producción de lenguaje de señas digital</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 style="margin-top: 40px;">Materia Prima</h3>
+            <div class="card">
+                <p>La "materia prima" del proyecto no es física, sino <strong>informacional y tecnológica</strong>, ya que se trata de un software educativo. Entre los recursos necesarios se encuentran:</p>
+                <ul style="margin-top: 15px; margin-left: 20px;">
+                    <li>Información sobre lengua de señas mexicana (LSM)</li>
+                    <li>Recursos educativos y pedagógicos inclusivos</li>
+                    <li>Datos sobre necesidades de personas sordas y ciegas</li>
+                    <li>Herramientas digitales (frameworks, bibliotecas de programación)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section id="mercadotecnia" style="background-color: #f0f7ff;">
+        <div class="container">
+            <h2>Mercadotecnia</h2>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Segmento de Mercado</h3>
+                    <p>El mercado meta de la Fundación Lumen está compuesto por:</p>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Personas sordas, sordociegas o ciegas</li>
+                        <li>Instituciones educativas inclusivas</li>
+                        <li>Profesionales de educación especial</li>
+                        <li>Familias de personas con discapacidad sensorial</li>
+                        <li>Organizaciones civiles que trabajan la inclusión</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Empaque</h3>
+                    <p>Dado que el producto es un software, su "empaque" consiste en:</p>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Interfaz digital clara, amigable y accesible</li>
+                        <li>Material de presentación visual simple</li>
+                        <li>Manual de uso digital que explique las funciones</li>
+                        <li>Instrucciones accesibles para usuarios con discapacidad</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Estrategias de Marketing</h3>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Marketing social:</strong> Enfocado en promover la inclusión</li>
+                        <li><strong>Difusión digital:</strong> Redes sociales y sitio web</li>
+                        <li><strong>Alianzas:</strong> Escuelas, fundaciones y organizaciones</li>
+                        <li><strong>Charlas y demostraciones:</strong> Presentación en eventos educativos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="foda">
+        <div class="container">
+            <h2>Análisis FODA</h2>
+            
+            <div class="foda-container">
+                <div class="foda-box fortalezas">
+                    <h3>Fortalezas</h3>
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Proyecto inclusivo y con impacto social</li>
+                        <li>Integrado por estudiantes con habilidades tecnológicas</li>
+                        <li>Uso de herramientas digitales avanzadas</li>
+                    </ul>
+                </div>
+                
+                <div class="foda-box oportunidades">
+                    <h3>Oportunidades</h3>
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Escuelas y gobiernos buscan herramientas inclusivas</li>
+                        <li>Aumento de interés en tecnologías accesibles</li>
+                        <li>Posibilidad de apoyo y financiamiento externo</li>
+                    </ul>
+                </div>
+                
+                <div class="foda-box debilidades">
+                    <h3>Debilidades</h3>
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Recursos limitados (equipo, tiempo y financiamiento)</li>
+                        <li>Falta de experiencia profesional en proyectos reales</li>
+                    </ul>
+                </div>
+                
+                <div class="foda-box amenazas">
+                    <h3>Amenazas</h3>
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Competencia de softwares profesionales existentes</li>
+                        <li>Cambios tecnológicos rápidos</li>
+                        <li>Baja participación de usuarios en pruebas iniciales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="conclusion" style="background-color: #f0f7ff;">
+        <div class="container">
+            <h2>Conclusión</h2>
+            
+            <div class="conclusion">
+                <p>La Fundación Lumen representa un proyecto educativo y social que busca ofrecer soluciones tecnológicas inclusivas para personas sordas y ciegas. A través del desarrollo de un software accesible, se pretende mejorar la forma en que este sector de la población aprende, se comunica y participa en su entorno educativo.</p>
+                
+                <p style="margin-top: 20px;">El proyecto demuestra la importancia de integrar la tecnología con la responsabilidad social, mostrando que los avances digitales pueden y deben estar al servicio de todos.</p>
+                
+                <p style="margin-top: 20px;">Durante el proceso se realizó un análisis integral que incluyó aspectos administrativos, recursos humanos, operaciones y mercadotecnia. Asimismo, se desarrolló un análisis FODA que permitió identificar las fortalezas y retos del proyecto. Todo esto contribuyó a formar una visión clara sobre la importancia de trabajar con enfoque inclusivo y humano.</p>
+                
+                <p style="margin-top: 20px;">Con la Fundación Lumen se reafirma el compromiso ético de crear tecnología que abra puertas, elimine barreras y genere oportunidades reales para quienes más lo necesitan.</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>Fundación Lumen</h3>
+                <p>Tecnología inclusiva para todos</p>
+                
+                <div class="social-icons">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">t</a>
+                    <a href="#" class="social-icon">in</a>
+                    <a href="#" class="social-icon">ig</a>
+                </div>
+                
+                <p>&copy; 2023 Fundación Lumen. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+                  </html>
